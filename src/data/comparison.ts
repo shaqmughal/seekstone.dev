@@ -55,7 +55,7 @@ export const COMPARE_ROWS: CompareRow[] = [
 	},
 	{
 		label: "Structured frontmatter queries",
-		seekstone: "Built-in (query_notes) — property/date/size predicates, ~350 B answers",
+		seekstone: "Built-in (query_notes) — property/date/size predicates, answers in a few hundred bytes",
 		omcp: "JSONLogic via REST",
 		rest: "Varies",
 	},

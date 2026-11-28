@@ -139,7 +139,7 @@ export const COMPETITORS: Competitor[] = [
 		edge: [
 			{
 				title: "No index in memory.",
-				body: "mcp-obsidian keeps no state of its own — search runs inside the Obsidian app you already have open. Seekstone's warm index costs a few MB of RAM per vault; mcp-obsidian offloads that to Obsidian.",
+				body: "mcp-obsidian keeps no state of its own — search runs inside the Obsidian app you already have open. Seekstone holds a warm index in its own process (under ~100 MB of memory on the 10,000-note benchmark vault); mcp-obsidian offloads that to Obsidian.",
 			},
 			{
 				title: "It sees the app's live view.",
@@ -200,7 +200,7 @@ export const COMPETITORS: Competitor[] = [
 			},
 			{
 				label: "Structured frontmatter queries",
-				seekstone: "Built-in (query_notes) — property/date/size predicates, ~350 B answers",
+				seekstone: "Built-in (query_notes) — property/date/size predicates, answers in a few hundred bytes",
 				them: "JSONLogic via REST",
 			},
 		],
@@ -248,7 +248,7 @@ export const COMPETITORS: Competitor[] = [
 		metaDescription:
 			`Seekstone vs mcpvault, benchmarked on a 10,000-note vault: both return ~${payloadKB} KB excerpt payloads, but Seekstone's warm in-process index answers in ${seekMs} vs ${MV.ms10k} — and adds structured queries, backlinks, and outline tools. Reproducible with an open-source harness.`,
 		verdict:
-			`mcpvault gets the most important thing right: like Seekstone, it's filesystem-direct and returns excerpts, so its search payloads stay ~${payloadKB} KB at any vault size — no Local REST API plugin, no running app. The gap is latency and depth: mcpvault re-scans the vault in a subprocess per query (${MV.ms10k} warm at 10,000 notes), while Seekstone serves the same queries from a warm in-process index in ${seekMs}, and adds tools no other benchmarked server has — structured frontmatter queries, backlinks, outlines, and tag listings.`,
+			`mcpvault gets the most important thing right: like Seekstone, it's filesystem-direct and returns excerpts, so its search payloads stay ~${payloadKB} KB at any vault size — no Local REST API plugin, no running app. The gap is latency and depth: mcpvault re-scans the vault in a subprocess per query (${MV.ms10k} warm at 10,000 notes), while Seekstone serves the same queries from a warm in-process index in ${seekMs}, and adds structured frontmatter queries plus backlink, outline, and tag tools that no other benchmarked server exposes.`,
 		rows: [
 			{
 				label: "Architecture",
@@ -291,7 +291,7 @@ export const COMPETITORS: Competitor[] = [
 		],
 		why: [
 			`Seekstone and mcpvault agree on the big architectural call — filesystem-direct, excerpts-not-documents — which is why both sit in the ~${payloadKB} KB payload class while REST proxies climb into the megabytes. The difference is what happens per query: mcpvault spawns a subprocess and scans the vault each time, so its warm latency grows ${MV.growth} from a 1k-note vault (${MV.ms1k}) to a 10k-note vault (${MV.ms10k}). Seekstone builds its full-text index once, keeps it live with a file watcher, and answers from memory: ${seekMs} at 10,000 notes, barely moving with scale.`,
-			`The second difference is tool depth. Seekstone ships ${TOOLS.total} tools, including several no other benchmarked server offers: query_notes for structured frontmatter queries that answer in a few hundred bytes, context_pack for one-call byte-budgeted context assembly, get_backlinks and get_links for graph navigation, outline_note for section-level reads, and list_tags — plus periodic-notes support that works with Obsidian closed, and (since 0.15.0) fully-local semantic search through an in-process embedding model — the only benchmarked server that offers it offline (our head-to-head semantic comparison, losses included, is committed in the repo).`,
+			`The second difference is tool depth. Seekstone ships ${TOOLS.total} tools, among them query_notes for structured frontmatter queries that answer in a few hundred bytes and context_pack for one-call byte-budgeted context assembly, plus four no other benchmarked server exposes: get_backlinks and get_links for graph navigation, outline_note for section-level reads, and list_tags — plus periodic-notes support that works with Obsidian closed, and (since 0.15.0) fully-local semantic search through an in-process embedding model — the only benchmarked server that offers it offline (our head-to-head semantic comparison, losses included, is committed in the repo).`,
 		],
 		faq: [
 			{
@@ -300,7 +300,7 @@ export const COMPETITORS: Competitor[] = [
 			},
 			{
 				q: "Is mcpvault's approach ever preferable?",
-				a: "If you query rarely and want zero resident memory, its stateless design is a fair trade — nothing stays warm between calls. Seekstone spends a few MB of RAM on its index to make every query millisecond-fast; mcpvault spends nothing and pays per query instead.",
+				a: "If you query rarely and want zero resident memory, its stateless design is a fair trade — nothing stays warm between calls. Seekstone keeps its index resident (under ~100 MB of memory on the 10,000-note benchmark vault) to make every query millisecond-fast; mcpvault spends nothing and pays per query instead.",
 			},
 			{
 				q: "Are these numbers reproducible?",
