@@ -12,6 +12,7 @@
  * Vercel serverless function while every page still builds to static HTML.
  */
 import type { APIRoute } from "astro";
+import { SUBSCRIBE_ENABLED } from "../../subscribe";
 
 export const prerender = false;
 
@@ -29,6 +30,12 @@ function json(body: Record<string, unknown>, status: number): Response {
 }
 
 export const POST: APIRoute = async ({ request }) => {
+	// List switched off (SHA-682). Answer before reading the body so cached or
+	// scripted posts never reach Buttondown.
+	if (!SUBSCRIBE_ENABLED) {
+		return json({ ok: false, error: "The Seekstone email list is closed." }, 410);
+	}
+
 	let form: FormData;
 	try {
 		form = await request.formData();

@@ -55,6 +55,27 @@ vendored counts. Not covered: `public/og-image.svg` (and the rendered PNG) is
 hand-drawn and carries the context-tax multiplier — re-export it when that
 number changes.
 
+## Email list (switched off)
+
+The footer signup form, `/api/subscribe` and `/subscribe/confirmed/` are gated
+on `SUBSCRIBE_ENABLED` in `src/subscribe.ts`, which is `false`. While it is
+off, no form renders, `POST /api/subscribe` returns 410 without calling
+Buttondown, `/subscribe/confirmed/` redirects to `/`, and the privacy page
+leaves out the email-list sections.
+
+The `BUTTONDOWN_API_KEY` still set in Vercel belongs to the shaqmughal.com
+memos newsletter account, not Seekstone. Do not flip the switch while that key
+is in place, or Seekstone signups will join the memos list.
+
+To turn the list back on:
+
+1. Create a new Buttondown account for Seekstone.
+2. Set its double opt-in redirect to `https://seekstone.dev/subscribe/confirmed/`
+   and restore the Seekstone welcome email there.
+3. Replace `BUTTONDOWN_API_KEY` in Vercel with the new account's key.
+4. Set `SUBSCRIBE_ENABLED = true`, then check the privacy page copy still
+   matches what the list does.
+
 ## License
 
 MIT © Shaq Mughal. The product it markets, Seekstone, is also MIT and lives at

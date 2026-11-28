@@ -9,6 +9,7 @@ import Button from "./Button.astro";
 import Badge from "./Badge.astro";
 import Icon from "./Icon.astro";
 import SubscribeForm from "./SubscribeForm.astro";
+import { SUBSCRIBE_ENABLED } from "../subscribe";
 ---
 
 <footer class="ftr">
@@ -32,11 +33,14 @@ import SubscribeForm from "./SubscribeForm.astro";
 		</div>
 	</section>
 
-	<hr class="divider" />
-
-	<div class="container ftr__sub">
-		<SubscribeForm />
-	</div>
+	{SUBSCRIBE_ENABLED && (
+		<>
+			<hr class="divider" />
+			<div class="container ftr__sub">
+				<SubscribeForm />
+			</div>
+		</>
+	)}
 
 	<hr class="divider" />
 
