@@ -48,6 +48,14 @@ const CODE_CMD = `claude mcp add seekstone \\
   --env SEEKSTONE_VAULT=/absolute/path/to/your/vault \\
   -- npx -y seekstone`;
 
+// Same prompt as the README's "Using an AI agent?" section and llms.txt.
+const AGENT_PROMPT = `Install the seekstone MCP server for this editor.
+Run \`npx -y seekstone init --client code --write\`
+(use \`desktop\`, \`cursor\`, or \`vscode\` for other clients).
+It auto-detects my Obsidian vault; if it lists several, ask me which one
+and re-run with \`--vault "<path>"\`.
+Relay any errors to me, then tell me to restart this session so the seekstone tools load.`;
+
 const VSCODE_CLI = `code --add-mcp '{"name":"seekstone","command":"npx",
   "args":["-y","seekstone"],
   "env":{"SEEKSTONE_VAULT":"/absolute/path/to/your/vault"}}'`;
@@ -88,6 +96,22 @@ const CLIENTS: { id: string; label: string }[] = [
 				<nav class="gs__toc" aria-label="Clients on this page">
 					{CLIENTS.map((c) => <a class="gs__pill" href={`#${c.id}`}>{c.label}</a>)}
 				</nav>
+			</div>
+		</section>
+
+		<section class="section section--tight" id="agent">
+			<div class="container container--narrow">
+				<div class="head">
+					<span class="eyebrow"><Icon name="sparkles" size={13} /> Shortcut</span>
+					<h2>Using an AI agent? Paste this prompt.</h2>
+				</div>
+				<Card padding="lg" class="gs__card">
+				<p class="gs__desc">
+					In Claude Code, Cursor, or another coding agent, you can skip the steps below. Paste this
+					and the agent runs the install for you:
+				</p>
+				<CodeBlock chrome title="Prompt" code={AGENT_PROMPT} analytics="Docs Copy Agent Prompt" />
+				</Card>
 			</div>
 		</section>
 
@@ -376,6 +400,14 @@ const CLIENTS: { id: string; label: string }[] = [
 							the server's MCP <em>instructions</em>, which clients surface alongside the tool list:
 							a place to tell the AI how your vault is organised, which folders matter, and which
 							notes it should leave alone. Read once at boot; missing or empty means no instructions.
+						</span>
+					</li>
+					<li>
+						<span class="gs__k">SEEKSTONE_WATCH_POLL</span>
+						<span>
+							Set it to <code>1</code> if your vault lives on a network drive, in WSL, or in a container
+							and edits made outside the agent don't show up. Seekstone then checks for changes on a
+							timer instead of relying on the OS's file events. It's slower, but it works there.
 						</span>
 					</li>
 					<li>

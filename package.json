@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:benchmarks": "node scripts/check-benchmarks-sync.mjs",
-    "check:phrases": "node scripts/check-retired-phrases.mjs"
+    "check:phrases": "node scripts/check-retired-phrases.mjs",
+    "check:llms": "node scripts/check-llms-sync.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",
