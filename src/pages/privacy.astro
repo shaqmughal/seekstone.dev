@@ -11,24 +11,29 @@ import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Icon from "../components/Icon.astro";
+import { SUBSCRIBE_ENABLED } from "../subscribe";
 
 const title = "Privacy Policy | Seekstone";
-const description =
-	"What Seekstone collects, why, and how to access or delete it — email subscriptions via Buttondown, cookieless analytics, self-hosted fonts. No tracking, no selling data.";
+// With the email list off (SHA-682) the site collects no email addresses, so
+// every email-list passage below is gated on SUBSCRIBE_ENABLED.
+const description = SUBSCRIBE_ENABLED
+	? "What Seekstone collects, why, and how to access or delete it — email subscriptions via Buttondown, cookieless analytics, self-hosted fonts. No tracking, no selling data."
+	: "What Seekstone collects, why, and how to ask about it — cookieless analytics, self-hosted fonts. No tracking, no selling data.";
 
 const BUTTONDOWN_DPA = "https://buttondown.com/legal/data-processing-agreement";
 const CONTACT = "privacy@seekstone.dev";
 
 // Human-readable "last reviewed" date, shown under the heading. Bump when the
 // policy text materially changes.
-const UPDATED = "June 16, 2026";
+const UPDATED = SUBSCRIBE_ENABLED ? "June 16, 2026" : "November 27, 2026";
 
 // What we collect — short definition rows (label + plain-language detail).
+const EMAIL_ROW: [what: string, detail: string] = [
+	"Email address",
+	"Only if you subscribe to release updates. We never ask for it anywhere else, and the site has no accounts or logins.",
+];
 const COLLECT: [what: string, detail: string][] = [
-	[
-		"Email address",
-		"Only if you subscribe to release updates. We never ask for it anywhere else, and the site has no accounts or logins.",
-	],
+	...(SUBSCRIBE_ENABLED ? [EMAIL_ROW] : []),
 	[
 		"Request logs",
 		"Our host (Vercel) keeps standard, short-lived server logs — IP and user-agent — to serve the site and block abuse. We don't build profiles from them.",
@@ -48,11 +53,19 @@ const COLLECT: [what: string, detail: string][] = [
 				<div class="head head--center">
 					<span class="eyebrow eyebrow--center"><Icon name="shield" size={13} /> Transparency</span>
 					<h1 class="priv__h1">Privacy Policy</h1>
-					<p>
-						Seekstone is an open-source project, and this page is meant to be read, not
-						skimmed. The short version: the only personal data we collect is the email
-						address you give us to receive release updates — and you can delete it any time.
-					</p>
+					{SUBSCRIBE_ENABLED ? (
+						<p>
+							Seekstone is an open-source project, and this page is meant to be read, not
+							skimmed. The short version: the only personal data we collect is the email
+							address you give us to receive release updates — and you can delete it any time.
+						</p>
+					) : (
+						<p>
+							Seekstone is an open-source project, and this page is meant to be read, not
+							skimmed. The short version: we don't collect personal data. There are no
+							accounts, no email list and no tracking cookies.
+						</p>
+					)}
 					<p class="priv__updated">Last updated {UPDATED}</p>
 				</div>
 			</div>
@@ -77,6 +90,7 @@ const COLLECT: [what: string, detail: string][] = [
 			</div>
 		</section>
 
+		{SUBSCRIBE_ENABLED && (
 		<section class="section section--tight" id="email">
 			<div class="container container--narrow">
 				<div class="head">
@@ -112,6 +126,7 @@ const COLLECT: [what: string, detail: string][] = [
 				</div>
 			</div>
 		</section>
+		)}
 
 		<section class="section section--tight" id="analytics">
 			<div class="container container--narrow">
@@ -146,11 +161,18 @@ const COLLECT: [what: string, detail: string][] = [
 						Fonts are self-hosted from our own server — they are not loaded from the Google
 						Fonts CDN, so loading the site doesn't share your IP with Google.
 					</p>
-					<p>
-						The complete set of third parties that can touch your data is small:
-						<strong>Vercel</strong> (hosting and analytics) and <strong>Buttondown</strong>
-						(the email list, only if you subscribe). That's it.
-					</p>
+					{SUBSCRIBE_ENABLED ? (
+						<p>
+							The complete set of third parties that can touch your data is small:
+							<strong>Vercel</strong> (hosting and analytics) and <strong>Buttondown</strong>
+							(the email list, only if you subscribe). That's it.
+						</p>
+					) : (
+						<p>
+							The only third party that can touch your data is <strong>Vercel</strong>
+							(hosting and analytics).
+						</p>
+					)}
 				</div>
 			</div>
 		</section>
@@ -162,13 +184,21 @@ const COLLECT: [what: string, detail: string][] = [
 					<h2>Your data is yours.</h2>
 				</div>
 				<div class="priv__prose">
-					<p>
-						You can ask us to show you the data we hold (your email address), export it, or
-						delete it outright. The fastest path to deletion is the unsubscribe link in any
-						email — it removes you from the list immediately. For anything else, or if you're
-						in a region with formal data-protection rights (GDPR, CCPA, and similar), email
-						<a href={`mailto:${CONTACT}`}>{CONTACT}</a> and we'll handle it.
-					</p>
+					{SUBSCRIBE_ENABLED ? (
+						<p>
+							You can ask us to show you the data we hold (your email address), export it, or
+							delete it outright. The fastest path to deletion is the unsubscribe link in any
+							email — it removes you from the list immediately. For anything else, or if you're
+							in a region with formal data-protection rights (GDPR, CCPA, and similar), email
+							<a href={`mailto:${CONTACT}`}>{CONTACT}</a> and we'll handle it.
+						</p>
+					) : (
+						<p>
+							If you have a question about data, or you're in a region with formal
+							data-protection rights (GDPR, CCPA, and similar), email
+							<a href={`mailto:${CONTACT}`}>{CONTACT}</a> and we'll handle it.
+						</p>
+					)}
 				</div>
 			</div>
 		</section>
@@ -182,8 +212,9 @@ const COLLECT: [what: string, detail: string][] = [
 				<div class="priv__prose">
 					<p>
 						Reach us at <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. If we ever change this
-						policy in a way that matters, we'll update the date at the top — and, for anything
-						significant, say so in a release email.
+						policy in a way that matters, we'll update the date at the top{SUBSCRIBE_ENABLED
+							? " — and, for anything significant, say so in a release email."
+							: "."}
 					</p>
 				</div>
 			</div>
