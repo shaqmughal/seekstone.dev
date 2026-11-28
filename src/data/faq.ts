@@ -40,7 +40,7 @@ export const FAQS: FaqItem[] = [
 	},
 	{
 		q: "Can Claude query my Obsidian notes by frontmatter properties?",
-		a: "Yes — Seekstone's query_notes tool filters notes by frontmatter key/value predicates (equals, contains, exists, greater/less-than on numbers and ISO dates), plus tag, folder, modified time, and file size. It returns compact rows rather than note content — a full 10,000-note vault scan costs about 350 bytes of context.",
+		a: "Yes — Seekstone's query_notes tool filters notes by frontmatter key/value predicates (equals, contains, exists, greater/less-than on numbers and ISO dates), plus tag, folder, modified time, and file size. It returns compact rows rather than note content — a whole-vault answer costs a few hundred bytes of context.",
 	},
 	{
 		q: "How do I connect Claude to my Obsidian vault?",

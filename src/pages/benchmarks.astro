@@ -201,7 +201,7 @@ const TRADEOFFS: [icon: string, title: string, body: string][] = [
 	[
 		"database",
 		"It keeps an index in memory.",
-		"Seekstone builds a small in-process search index (a few MB for a typical vault). If you run many MCP servers at once, that's real RAM the REST plugin offloads to the already-running Obsidian process.",
+		"Seekstone holds its search index in its own process: under ~100 MB of memory on the 10,000-note benchmark vault, less on a typical one. If you run many MCP servers at once, that's real RAM the REST plugin offloads to the already-running Obsidian process.",
 	],
 	[
 		"zap",

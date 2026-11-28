@@ -67,6 +67,13 @@ const RETIRED = [
 	/~?110–300×/,
 	// Same-day competitor re-run of 2026-10-12: obsidian-tc measures ~508× at 10k.
 	/~?476×/,
+	// Claims audit (seekstone #271): the query_notes answer size was never
+	// measured, and the index footprint is stated as the 10k-vault RSS instead.
+	/~?350\s*B\b/,
+	/\b350 bytes/,
+	/few MB of RAM/,
+	/a few MB for a typical vault/,
+	/broadest toolset/,
 ];
 
 const INCLUDE = /\.(astro|ts|mjs|md|svg)$/;
