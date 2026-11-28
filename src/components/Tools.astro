@@ -8,7 +8,8 @@
 import Card from "./Card.astro";
 import Tabs from "./Tabs.astro";
 import Icon from "./Icon.astro";
-import { TOOLS } from "../data/benchmarks";
+import { BENCH, fmtInt, TOOLS } from "../data/benchmarks";
+const TAX = BENCH.schemaTax;
 
 type Tool = [name: string, icon: string, desc: string, danger?: boolean];
 
@@ -57,6 +58,7 @@ const TOTAL = READ.length + WRITE.length;
 			<span class="eyebrow eyebrow--center"><Icon name="database" size={13} /> {TOTAL} tools · one warm index</span>
 			<h2>Everything Claude needs<br />to <span class="grad">work your vault.</span></h2>
 			<p>Everything an Obsidian AI assistant needs — read and write, link-graph and periodic notes — including fully-local semantic search, periodic notes that work with Obsidian closed, and byte-identical frontmatter edits.</p>
+			<p class="tools__tax">The full tool list costs ~{fmtInt(TAX.readWrite.tokens)} tokens of context when a client loads it. With <code>SEEKSTONE_READ_ONLY=1</code> it drops to ~{fmtInt(TAX.readOnly.tokens)}.</p>
 		</div>
 
 		<div class="tools__tabswrap">
@@ -91,6 +93,8 @@ const TOTAL = READ.length + WRITE.length;
 	.tools__tabswrap { display: flex; flex-direction: column; align-items: center; }
 	.tools__tabswrap .ss-tabs { width: 100%; align-items: center; }
 	.tools__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; width: 100%; margin-top: 0.5rem; }
+	.tools__tax { margin-top: 0.75rem; font-size: 0.875rem; color: var(--text-muted); }
+	.tools__tax code { font-family: var(--font-mono); font-size: 0.85em; color: var(--violet-200); }
 	.tool { gap: 0.85rem; }
 	.tool__icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; color: var(--violet-300); background: var(--accent-soft); border: 1px solid rgba(124, 92, 255, 0.25); flex: none; }
 	.tool__icon--danger { color: var(--red-400); background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.25); }

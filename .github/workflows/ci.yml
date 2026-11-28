@@ -31,3 +31,5 @@ jobs:
       # copy. Network — GitHub Actions only, never part of `npm run build`
       # (the Vercel build must not depend on it).
       - run: npm run check:benchmarks
+      # public/llms.txt must match the seekstone repo's llms.txt (network, CI only).
+      - run: npm run check:llms

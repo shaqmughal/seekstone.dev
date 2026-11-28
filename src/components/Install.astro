@@ -113,6 +113,8 @@ const VSCODE_CLI = `code --add-mcp '{"name":"seekstone","command":"npx",
 						</Button>
 						<span class="inst__note">Opens VS Code via deep link</span>
 					</div>
+					<span class="inst__note">Or let the CLI auto-detect your vault and write <code>.vscode/mcp.json</code> in the current folder:</span>
+					<CodeBlock prompt code="npx -y seekstone init --client vscode --write" analytics="Copy VS Code Init Command" />
 					<span class="inst__note">Or add it from the terminal:</span>
 					<CodeBlock chrome title="Terminal" code={VSCODE_CLI} analytics="Copy VS Code Install Command" />
 				</div>

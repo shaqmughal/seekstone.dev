@@ -1,0 +1,71 @@
+---
+/**
+ * Safety: the Write-Safety Contract in brief. Names follow the "### N."
+ * headings of docs/WRITE-SAFETY.md in the seekstone repo; the build fails if
+ * the list and the count in benchmarks.json disagree.
+ */
+import Card from "./Card.astro";
+import Icon from "./Icon.astro";
+import { GUARANTEES } from "../data/benchmarks";
+
+const CONTRACT = "https://github.com/shaqmughal/seekstone/blob/main/docs/WRITE-SAFETY.md";
+
+const ITEMS: [title: string, body: string][] = [
+	["Zero network, zero telemetry", "The running server makes no network calls and sends nothing about you or your vault."],
+	["Vault sandbox", "Paths can't escape the vault folder, and symlinks inside it aren't followed."],
+	["Frontmatter left byte-for-byte", "Body edits never touch frontmatter. patch_frontmatter keeps key order, quote style and comments."],
+	["Atomic writes", "A note is written in full or not at all, so a crash can't leave a half-written file."],
+	["Creates never clobber", "create_note refuses to overwrite an existing note unless you ask it to."],
+	["Recoverable deletes", "delete_note moves the note to .trash/, the same place Obsidian uses."],
+	["Compare-and-swap", "Pass the hash from read_note and an edit fails cleanly if the note changed since you read it."],
+	["Read and write scoping", "SEEKSTONE_READ_PATHS hides folders from the agent entirely. SEEKSTONE_WRITE_PATHS limits where it can write, and SEEKSTONE_READ_ONLY=1 removes the write tools."],
+	["Every write is reversible", "Each write journals the files it touches first, so undo_write can put them back byte-for-byte."],
+	["Every write leaves a receipt", "Set SEEKSTONE_AUDIT_FILE for a hash-verifiable log of every write call, refused ones included. It never contains note content."],
+];
+
+if (ITEMS.length !== GUARANTEES) {
+	throw new Error(`Safety.astro lists ${ITEMS.length} guarantees, but benchmarks.json says ${GUARANTEES}`);
+}
+---
+
+<section class="section" id="safety">
+	<div class="container">
+		<div class="head head--center">
+			<span class="eyebrow eyebrow--center"><Icon name="shield" size={13} /> Write-Safety Contract</span>
+			<h2>Safe to let Claude<br /><span class="grad">write to your vault.</span></h2>
+			<p>
+				Seekstone ships {GUARANTEES} named guarantees. Each one links to the code that enforces it and a
+				test that proves it, and the whole suite runs in CI on every commit and release.
+			</p>
+		</div>
+		<div class="safety__grid">
+			{
+				ITEMS.map(([title, body], i) => (
+					<Card padding="md" class="safety__item">
+						<span class="safety__num">{i + 1}</span>
+						<div>
+							<h3 class="safety__title">{title}</h3>
+							<p class="safety__body">{body}</p>
+						</div>
+					</Card>
+				))
+			}
+		</div>
+		<p class="safety__more">
+			<a href={CONTRACT} target="_blank" rel="noreferrer">Read the full contract, with the code and test behind each guarantee →</a>
+		</p>
+	</div>
+</section>
+
+<style is:global>
+	#safety .head { margin-bottom: 2.5rem; }
+	.safety__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+	.safety__item { flex-direction: row; gap: 0.9rem; align-items: flex-start; }
+	.safety__num { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--violet-200); background: var(--accent-soft); border: 1px solid rgba(124, 92, 255, 0.3); }
+	.safety__title { margin: 0.1rem 0 0; font-size: 0.9375rem; font-weight: 650; color: var(--text-primary); }
+	.safety__body { margin: 0.3rem 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--text-muted); text-wrap: pretty; }
+	.safety__more { margin: 1.75rem 0 0; text-align: center; font-size: 0.875rem; }
+	.safety__more a { color: var(--violet-300); transition: color var(--dur-fast); }
+	.safety__more a:hover { color: var(--violet-200); }
+	@media (max-width: 760px) { .safety__grid { grid-template-columns: 1fr; } }
+</style>
