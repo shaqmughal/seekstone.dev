@@ -48,7 +48,7 @@ export const FAQS: FaqItem[] = [
 	},
 	{
 		q: "Does it work with ChatGPT, Cursor, and Claude Code?",
-		a: "Any client that speaks MCP over stdio works — Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Continue, and more. ChatGPT is the exception for now: it connects to MCP servers remotely, and Seekstone is local-only today (a remote transport is on the roadmap).",
+		a: "Any client that speaks MCP over stdio works — Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Continue, and more. ChatGPT doesn't work yet, because it only connects to remote MCP servers and Seekstone runs on your machine.",
 	},
 	{
 		q: "Does it work offline?",
@@ -56,7 +56,7 @@ export const FAQS: FaqItem[] = [
 	},
 	{
 		q: "Is it safe to use on my vault?",
-		a: `Seekstone only modifies files when you explicitly call a write tool, and its Write-Safety Contract — ${numberWord(GUARANTEES)} named guarantees, each backed by a test that runs in CI — covers atomic writes, recoverable deletes, byte-identical frontmatter, a write journal that makes every write reversible (undo_write), and an optional hash-verifiable audit log. The running server makes no network requests, the vault path is sandboxed, and you can go further: SEEKSTONE_READ_ONLY=1 removes the write tools entirely, and SEEKSTONE_WRITE_PATHS restricts writes to folders you allow.`,
+		a: `Seekstone only changes files when you call one of its write tools, or when you ask get_periodic_note to create a periodic note that doesn't exist yet. Its Write-Safety Contract has ${numberWord(GUARANTEES)} named guarantees, each backed by a test that runs in CI. They cover atomic writes, recoverable deletes, byte-identical frontmatter, a write journal that makes every write reversible (undo_write), and an optional hash-verifiable audit log. The running server makes no network requests, the vault path is sandboxed, and you can go further: SEEKSTONE_READ_ONLY=1 removes the write tools entirely, and SEEKSTONE_WRITE_PATHS restricts writes to folders you allow.`,
 	},
 	{
 		q: "Does it work on Windows?",
