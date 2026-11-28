@@ -193,7 +193,7 @@ const TIERS: { tier: string; who: string; body: string }[] = [
 
 const REPRO = `git clone https://github.com/shaqmughal/seekstone
 cd seekstone && npm install
-npm run harness -- bench --backend fs \\
+npm run harness -- bench --backend seekstone \\
   --vault packages/harness/fixtures/vault`;
 
 // Honest accounting — qualitative only; no unverified figures invented.

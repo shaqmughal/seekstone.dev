@@ -26,7 +26,7 @@ const SIZES = SIZE_LABELS;
 
 const REPRO = `git clone https://github.com/shaqmughal/seekstone
 cd seekstone && npm install
-npm run harness -- bench --backend fs \\
+npm run harness -- bench --backend seekstone \\
   --vault packages/harness/fixtures/vault`;
 
 const INSTALL = `npx -y seekstone init`;
